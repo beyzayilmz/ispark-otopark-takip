@@ -1,0 +1,13 @@
+package com.beyza.otopark.repository;
+
+import com.beyza.otopark.entity.Subscription;
+import com.beyza.otopark.entity.SubscriptionStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface SubscriptionRepository extends JpaRepository<Subscription, Long> {
+
+    List<Subscription> findByUserIdOrderByStartDateDesc(Long userId);
+
+    boolean existsByVehicleIdAndStatus(Long vehicleId, SubscriptionStatus status);
+}
