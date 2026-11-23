@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('Abonelik Paketleri')}"></head>
+<body>
+<header th:replace="~{admin/fragments :: header}"></header>
+
+<main>
+    <div class="page-head">
+        <h2>Abonelik Paketleri</h2>
+        <a class="btn btn-primary" th:href="@{/admin/plans/new}">+ Yeni paket</a>
+    </div>
+
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr><th>Ad</th><th>Açıklama</th><th>Süre</th><th>Fiyat</th><th>Durum</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(plans)}">
+                <td colspan="6" class="empty">Henüz paket yok. "Yeni paket" ile ilkini ekle.</td>
+            </tr>
+            <tr th:each="p : ${plans}">
+                <td th:text="${p.name}">Aylık</td>
+                <td th:text="${p.description}">Açıklama</td>
+                <td th:text="${p.durationDays} + ' gün'">30 gün</td>
+                <td th:text="${#numbers.formatDecimal(p.price, 1, 'POINT', 2, 'COMMA')} + ' ₺'">0,00 ₺</td>
+                <td>
+                    <span class="badge" th:classappend="${p.active} ? 'on' : 'off'"
+                          th:text="${p.active} ? 'Aktif' : 'Pasif'">Aktif</span>
+                </td>
+                <td class="actions">
+                    <a class="btn btn-light" th:href="@{/admin/plans/{id}/edit(id=${p.id})}">Düzenle</a>
+                    <form th:action="@{/admin/plans/{id}/delete(id=${p.id})}" method="post" class="inline"
+                          onsubmit="return confirm('Bu paketi silmek istediğine emin misin?');">
+                        <button type="submit" class="btn btn-danger">Sil</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -10,4 +10,5 @@ public interface SubscriptionRepository extends JpaRepository<Subscription, Long
     List<Subscription> findByUserIdOrderByStartDateDesc(Long userId);
 
     boolean existsByVehicleIdAndStatus(Long vehicleId, SubscriptionStatus status);
+    boolean existsByPlanId(Long planId);
 }

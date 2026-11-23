@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title} + ' · Otopark Admin'">Otopark Admin</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; color: #222; }
+        header { background: #185FA5; color: #fff; padding: 14px 24px; display: flex;
+            justify-content: space-between; align-items: center; }
+        header nav a { color: #dbe8f6; text-decoration: none; margin-left: 20px; }
+        header nav a:hover { color: #fff; }
+        main { padding: 24px; max-width: 1100px; margin: 0 auto; }
+        .page-head { display: flex; justify-content: space-between; align-items: center; }
+        .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+        th { color: #666; font-weight: 500; }
+        .empty { text-align: center; color: #888; padding: 24px; }
+        .btn { display: inline-block; padding: 7px 14px; border-radius: 6px; border: 1px solid transparent;
+            font-size: 14px; cursor: pointer; text-decoration: none; }
+        .btn-primary { background: #185FA5; color: #fff; }
+        .btn-light { background: #fff; color: #185FA5; border-color: #185FA5; }
+        .btn-danger { background: #fff; color: #A32D2D; border-color: #A32D2D; }
+        .btn-logout { background: transparent; color: #fff; border-color: #fff; }
+        .inline { display: inline; }
+        .actions { white-space: nowrap; text-align: right; }
+        .alert { padding: 10px 14px; border-radius: 8px; margin: 12px 0; font-size: 14px; }
+        .alert.success { background: #EAF3DE; color: #27500A; }
+        .alert.error { background: #FCEBEB; color: #A32D2D; }
+        .badge { padding: 3px 10px; border-radius: 10px; font-size: 12px; }
+        .badge.on { background: #EAF3DE; color: #27500A; }
+        .badge.off { background: #F1EFE8; color: #5F5E5A; }
+        .form-card { max-width: 520px; }
+        label { display: block; font-size: 14px; margin: 14px 0 4px; color: #444; }
+        input[type=text], input[type=number], textarea { width: 100%; padding: 9px; border: 1px solid #ccc;
+            border-radius: 8px; box-sizing: border-box; font: inherit; }
+        .field-error { color: #A32D2D; font-size: 13px; margin-top: 4px; }
+        .has-error { border-color: #A32D2D !important; }
+        .check { display: flex; gap: 8px; align-items: center; }
+        .stats { display: flex; gap: 16px; }
+        .stat { flex: 1; }
+        .stat .num { font-size: 32px; font-weight: 600; color: #185FA5; }
+        .stat .lbl { color: #666; font-size: 14px; }
+    </style>
+</head>
+
+<body>
+<header th:fragment="header">
+    <nav>
+        <strong>Otopark Yönetim Paneli</strong>
+        <a th:href="@{/admin}">Dashboard</a>
+        <a th:href="@{/admin/plans}">Abonelik Paketleri</a>
+    </nav>
+    <div>
+        <span sec:authentication="name"></span>
+        <form th:action="@{/admin/logout}" method="post" class="inline" style="margin-left:12px">
+            <button type="submit" class="btn btn-logout">Çıkış</button>
+        </form>
+    </div>
+</header>
+</body>
+</html>

@@ -1,46 +1,21 @@
 <!DOCTYPE html>
-<html lang="tr" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard · Otopark Admin</title>
-    <style>
-        body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; }
-        header { background: #185FA5; color: #fff; padding: 14px 24px; display: flex;
-            justify-content: space-between; align-items: center; }
-        header button { background: transparent; color: #fff; border: 1px solid #fff;
-            padding: 6px 14px; border-radius: 6px; cursor: pointer; }
-        main { padding: 24px; }
-        .stats { display: flex; gap: 16px; }
-        .stat { background: #fff; padding: 20px; border-radius: 12px; flex: 1;
-            box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-        .stat .num { font-size: 32px; font-weight: 600; color: #185FA5; }
-        .stat .lbl { color: #666; font-size: 14px; }
-    </style>
-</head>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('Dashboard')}"></head>
 <body>
-<header>
-    <strong>Otopark Yönetim Paneli</strong>
-    <div>
-        <span sec:authentication="name">admin</span>
-        <form th:action="@{/admin/logout}" method="post" style="display:inline; margin-left:12px">
-            <button type="submit">Çıkış</button>
-        </form>
-    </div>
-</header>
+<header th:replace="~{admin/fragments :: header}"></header>
 
 <main>
     <h2>Genel Durum</h2>
     <div class="stats">
-        <div class="stat">
+        <div class="card stat">
             <div class="num" th:text="${userCount}">0</div>
             <div class="lbl">Kayıtlı kullanıcı</div>
         </div>
-        <div class="stat">
+        <div class="card stat">
             <div class="num" th:text="${parkingLotCount}">0</div>
             <div class="lbl">Otopark</div>
         </div>
-        <div class="stat">
+        <div class="card stat">
             <div class="num" th:text="${activeReservationCount}">0</div>
             <div class="lbl">Aktif rezervasyon</div>
         </div>
