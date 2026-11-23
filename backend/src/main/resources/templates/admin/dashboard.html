@@ -6,6 +6,23 @@
 
 <main>
     <h2>Genel Durum</h2>
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
+        <div>
+            <strong>İSPARK verisi</strong>
+            <div style="color:#666; font-size:14px; margin-top:4px">
+                Son senkronizasyon:
+                <span th:if="${lastSync}" th:text="${#temporals.format(lastSync, 'dd.MM.yyyy HH:mm:ss')}"></span>
+                <span th:unless="${lastSync}">henüz yapılmadı</span>
+                · Otomatik: 5 dakikada bir
+            </div>
+        </div>
+        <form th:action="@{/admin/sync}" method="post">
+            <button type="submit" class="btn btn-primary">Şimdi senkronize et</button>
+        </form>
+    </div>
     <div class="stats">
         <div class="card stat">
             <div class="num" th:text="${userCount}">0</div>
