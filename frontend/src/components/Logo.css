@@ -1,0 +1,8 @@
+.logo { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
+.logo__mark {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text);
+}
+.logo__mark svg { width: 30px; height: 30px; }
+.logo__text { font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; }
+.logo__accent { color: var(--accent-text); }

@@ -1,0 +1,42 @@
+.lot-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+}
+.lot-card__head h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--text); }
+.lot-card__tags { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; font-size: 12.5px; }
+.lot-card .tag { padding: 3px 8px; border-radius: 6px; background: rgba(20, 40, 70, 0.06); color: var(--text-soft); }
+.lot-card .status { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.lot-card .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+.lot-card__numbers { display: flex; align-items: baseline; gap: 8px; }
+.lot-card__empty { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1; }
+
+.lot-card__bar { height: 6px; border-radius: 3px; background: rgba(20, 40, 70, 0.10); overflow: hidden; }
+.lot-card__bar span { display: block; height: 100%; border-radius: 3px; }
+
+.lot-card__meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; font-size: 12.5px; }
+.lot-card__meta dt { color: var(--text-muted); }
+.lot-card__meta dd { margin: 2px 0 0; color: var(--text); font-weight: 500; }
+
+/* Durum renkleri: renk tek başına bilgi taşımasın diye yanında yazı da var */
+.tone-ok .status { color: #1F7A4D; }
+.tone-ok .dot, .tone-ok .lot-card__bar span { background: #2BAA6A; }
+.tone-ok .lot-card__empty { color: #1F7A4D; }
+
+.tone-warn .status { color: #8A5A06; }
+.tone-warn .dot, .tone-warn .lot-card__bar span { background: #E6A325; }
+.tone-warn .lot-card__empty { color: #8A5A06; }
+
+.tone-full .status { color: #B42318; }
+.tone-full .dot, .tone-full .lot-card__bar span { background: #D9474D; }
+.tone-full .lot-card__empty { color: #B42318; }
+
+.tone-closed .status { color: var(--text-muted); }
+.tone-closed .dot, .tone-closed .lot-card__bar span { background: #9AA3B5; }
+.tone-closed .lot-card__empty { color: var(--text-muted); }

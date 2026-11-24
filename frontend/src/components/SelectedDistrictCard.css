@@ -1,0 +1,61 @@
+.selected-district {
+  width: 100%;
+  max-width: 760px;
+  margin-top: 20px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.6);
+  transition: max-width 0.25s ease;
+}
+.selected-district.is-expanded { max-width: 1100px; }
+
+.selected-district__toggle {
+  width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 24px;
+  border: 0; border-radius: 16px;
+  background: transparent;
+  color: inherit; text-align: left;
+  cursor: pointer;
+}
+.selected-district__toggle:hover:not(:disabled) { background: rgba(255, 255, 255, 0.45); }
+.selected-district__toggle:disabled { cursor: default; }
+
+.selected-district h2 { margin: 0; font-family: var(--font-display); font-size: 28px; }
+.selected-district .muted { margin: 6px 0 0; }
+
+.selected-district__occ { width: 260px; max-width: 100%; }
+.selected-district__occ-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+.occ-bar { height: 8px; border-radius: 4px; background: rgba(20, 40, 70, 0.10); overflow: hidden; }
+.occ-bar span { display: block; height: 100%; border-radius: 4px; background: #F5B841; }
+
+.selected-district__hint {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 12px;
+  font-size: 14px; font-weight: 600; color: #1E5FB8;
+}
+.chev { transition: transform 0.2s ease; }
+.chev.is-up { transform: rotate(180deg); }
+
+/* Açılan otopark listesi */
+.district-lots { padding: 4px 24px 24px; border-top: 1px solid var(--border); scroll-margin-top: 80px; }
+.district-lots__filters {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 18px 0 8px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-soft); font-size: 14px; cursor: pointer;
+}
+.chip:hover { background: #FFFFFF; }
+.chip.is-active { background: #F5B841; border-color: #F5B841; color: var(--accent-ink); font-weight: 600; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-soft); cursor: pointer; }
+.toggle input { width: 16px; height: 16px; accent-color: #F5B841; }
+
+.district-lots__count { font-size: 13px; margin: 6px 0 14px; }
+.district-lots__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;
+}
