@@ -18,10 +18,10 @@ function BridgeIcon() {
 
 export default function Logo({ to = '/harita' }) {
   return (
-    <Link to={to} className="logo" aria-label="otoparkIst ana sayfa">
+    <Link to={to} className="logo" aria-label="İstopark ana sayfa">
       <span className="logo__mark"><BridgeIcon /></span>
       <span className="logo__text">
-        otopark<span className="logo__accent">Ist</span>
+        İsto<span className="logo__accent">park</span>
       </span>
     </Link>
   );

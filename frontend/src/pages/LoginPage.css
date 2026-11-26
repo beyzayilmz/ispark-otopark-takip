@@ -1,0 +1,224 @@
+.login-page {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #0A1020;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+}
+
+/* --- Arka plan slaytları --- */
+.login-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1.4s ease, transform 6s linear;
+}
+.login-bg.is-active { opacity: 1; transform: scale(1.06); }
+
+.login-overlay { position: absolute; inset: 0; background: rgba(6, 10, 22, 0.38); }
+
+/* --- İki sütun --- */
+.login-layout {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* --- Sol taraf --- */
+.login-hero {
+    flex: 1 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 56px 48px;
+}
+
+/* Logo bileşeni normalde koyu renkli; bu sayfada beyaz olsun */
+.login-page .logo,
+.login-page .logo__mark { color: #FFFFFF; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4); }
+.login-page .logo__accent { color: #F5B841; }
+
+.login-hero__text { max-width: 560px; padding: 48px 0; }
+.login-hero__text h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 54px;
+    line-height: 1.06;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    white-space: pre-line;          /* \n ile satır kırmak için */
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+.login-hero__text p {
+    margin: 18px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+.login-hero__link {
+    display: inline-block;
+    margin-top: 26px;
+    font-size: 15px;
+    color: #FFFFFF;
+    text-underline-offset: 4px;
+}
+.login-hero__link:hover { color: #F5B841; }
+
+/* --- Slayt noktaları --- */
+.login-dots { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.login-dots__group { display: flex; gap: 8px; }
+.login-dot {
+    height: 44px;
+    padding: 0 2px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+.login-dot span {
+    display: block;
+    height: 4px;
+    width: 12px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.55);
+    transition: width 0.3s, background 0.3s;
+}
+.login-dot span.is-active { width: 28px; background: #F5B841; }
+.login-dots__caption {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Sağ taraf: buzlu cam panel --- */
+.login-panel {
+    flex: 0 1 560px;
+    min-width: 320px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 64px 72px;
+    background: rgba(10, 16, 32, 0.34);
+    backdrop-filter: blur(22px) saturate(120%);
+    -webkit-backdrop-filter: blur(22px) saturate(120%);
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.login-panel__inner { width: 100%; max-width: 400px; }
+.login-panel h2 {
+    margin: 0 0 40px;
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+/* --- Form --- */
+.auth-form { display: flex; flex-direction: column; gap: 28px; }
+
+.auth-field { position: relative; }
+.auth-field input {
+    width: 100%;
+    padding: 12px 34px 12px 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    color: #FFFFFF;
+    font-size: 16px;
+}
+.auth-field input::placeholder { color: rgba(255, 255, 255, 0.62); }
+.auth-field input:focus { outline: none; border-bottom-color: #F5B841; }
+
+.auth-field__icon {
+    position: absolute;
+    right: 4px;
+    top: 13px;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.8);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.auth-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.auth-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+}
+.auth-check--top { align-items: flex-start; }
+.auth-check input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: #F5B841; }
+.auth-check strong { color: #FFFFFF; font-weight: 600; }
+
+.auth-error {
+    margin: -8px 0 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(211, 58, 64, 0.22);
+    border: 1px solid rgba(255, 120, 120, 0.45);
+    font-size: 14px;
+}
+
+.auth-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 8px; }
+.auth-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 26px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    color: #FFFFFF;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.auth-submit:hover:not(:disabled) { background: #F5B841; border-color: #F5B841; color: #0A1020; }
+.auth-submit:disabled { opacity: 0.6; cursor: wait; }
+
+.auth-switch {
+    background: none;
+    border: 0;
+    padding: 10px 0;
+    color: #FFFFFF;
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+.auth-switch:hover { color: #F5B841; }
+
+.login-page button:focus-visible,
+.login-page a:focus-visible { outline: 2px solid #F5B841; outline-offset: 3px; }
+
+/* Ekran okuyucular için gizli etiket */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* --- Dar ekranlar: panel alta geçer --- */
+@media (max-width: 900px) {
+    .login-hero { padding: 28px 24px; }
+    .login-hero__text h1 { font-size: 40px; }
+    .login-panel { flex-basis: 100%; min-height: auto; padding: 40px 24px; border-left: 0; }
+}
