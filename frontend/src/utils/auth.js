@@ -14,7 +14,7 @@ export function getToken() {
 }
 
 export function getUser(){
-    const raw = localStorage.getItem(USER_KEY) || sessionStorage.getItem(TOKEN_KEY);
+    const raw = localStorage.getItem(USER_KEY) || sessionStorage.getItem(USER_KEY);
     return raw ? JSON.parse(raw) : null;
 }
 

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import Logo from '../components/Logo';
 import { login, register } from '../api/client';
-import { saveAuth } from '../utils/auth';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { isLoggedIn, saveAuth } from '../utils/auth';
 import bogaz from '../assets/login/bogaz.jpg';
 import ortakoy from '../assets/login/ortakoy.jpg';
 import tarihiYarimada from '../assets/login/tarihi-yarimada.jpg';
@@ -55,6 +55,9 @@ const IconPhone = () => (
 
 export default function LoginPage() {
     const navigate = useNavigate();
+    const location = useLocation();
+    //korumalı bir sayfadan yönlendirildiyse girişten sonra oraya dön
+    const redirectTo = location.state?.from || '/harita';
 
     const [mode, setMode] = useState('login');      // 'login' | 'register'
     const [slide, setSlide] = useState(0);          // arka plandaki görsel
@@ -108,13 +111,17 @@ export default function LoginPage() {
             }
             const auth = await login(form.email, form.password);
             saveAuth(auth, remember);
-            navigate('/harita');
+            navigate(redirectTo, { replace: true });
         } catch (err) {
             setError(err.response?.data?.message || 'Sunucuya ulaşılamadı, tekrar dene.');
         } finally {
             setLoading(false);
         }
     };
+
+    if (isLoggedIn()) {
+        return <Navigate to="/harita" replace />;
+    }
 
     return (
         <div className="login-page">

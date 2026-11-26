@@ -4,24 +4,36 @@ import LoginPage from './pages/LoginPage';
 import MapPage from './pages/MapPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 import NotFoundPage from './pages/NotFoundPage';
+import { isLoggedIn } from './utils/auth';
+import ProtectedRoute from './components/ProtectedRoute';
+
+//uygulama açılınca giriş yapılmışsa haritaya, yapılmamışsa giriş ekranına
+function HomeRedirect(){
+    return <Navigate to={isLoggedIn() ? '/harita' : '/giris'} replace />;
+}
 
 export default function App() {
-  return (
-    <Routes>
-      {/* Giriş ekranı tam sayfa: üst menü yok */}
-      <Route path="/giris" element={<LoginPage />} />
+    return (
+        <Routes>
+            <Route path="/" element={<HomeRedirect />} />
 
-      {/* Bu gruptaki sayfalar AppLayout'un <Outlet />'ine yerleşir */}
-      <Route element={<AppLayout />}>
-        <Route path="/" element={<Navigate to="/harita" replace />} />
-        <Route path="/harita" element={<MapPage />} />
-        <Route path="/rezervasyonlarim" element={<PlaceholderPage title="Rezervasyonlarım" />} />
-        <Route path="/araclarim" element={<PlaceholderPage title="Araçlarım" />} />
-        <Route path="/favorilerim" element={<PlaceholderPage title="Favorilerim" />} />
-        <Route path="/abonelik" element={<PlaceholderPage title="Abonelik" />} />
-      </Route>
+            {/* Giriş ekranı tam sayfa: üst menü yok */}
+            <Route path="/giris" element={<LoginPage />} />
 
-      <Route path="*" element={<NotFoundPage />} />
-    </Routes>
-  );
+            <Route element={<AppLayout />}>
+                {/* Herkese açık: girişsiz görülebilen tek sayfa */}
+                <Route path="/harita" element={<MapPage />} />
+
+                {/* Sadece giriş yapmış kullanıcılar */}
+                <Route element={<ProtectedRoute />}>
+                    <Route path="/rezervasyonlarim" element={<PlaceholderPage title="Rezervasyonlarım" />} />
+                    <Route path="/araclarim" element={<PlaceholderPage title="Araçlarım" />} />
+                    <Route path="/favorilerim" element={<PlaceholderPage title="Favorilerim" />} />
+                    <Route path="/abonelik" element={<PlaceholderPage title="Abonelik" />} />
+                </Route>
+            </Route>
+
+            <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+    );
 }

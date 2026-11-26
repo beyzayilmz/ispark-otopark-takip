@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { getToken } from '../utils/auth';
+import { clearAuth, getToken } from '../utils/auth';
 
 // Backend ile konuşan tek yer. Sayfalar axios'u değil, buradaki fonksiyonları kullanır.
 const api = axios.create({
@@ -7,7 +7,7 @@ const api = axios.create({
   timeout: 15000,
 });
 
-//her istekten önce çalışır token varsa authorization başlığına ekler böylece sayfalarda toknela hiç uğraşmıyoruz
+// Her istekten önce çalışır: token varsa Authorization başlığına ekler
 api.interceptors.request.use((config) => {
   const token = getToken();
   if (token) {
@@ -15,6 +15,21 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+//her istekten önce çalışır token varsa authorization başlığına ekler böylece sayfalarda toknela hiç uğraşmıyoruz
+// Backend 401 döndürürse (token süresi dolmuş/geçersiz) çıkış yap ve giriş ekranına gönder.
+// Giriş isteğinin kendisi 401 dönerse (yanlış şifre) bu kurala girmesin.
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+      const isAuthRequest = error.config?.url?.startsWith('/auth/');
+      if (error.response?.status === 401 && !isAuthRequest && getToken()) {
+        clearAuth();
+        window.location.href = '/giris';
+      }
+      return Promise.reject(error);
+    },
+);
 
 //kimlik doğrulama
 export const login = (email, password) =>
