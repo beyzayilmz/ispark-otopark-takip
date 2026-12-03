@@ -1,0 +1,75 @@
+.vehicles-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+    margin-top: 28px;
+    align-items: start;
+}
+
+/* --- Form --- */
+.vehicle-form { display: flex; flex-direction: column; gap: 14px; }
+.vehicle-form h2 { margin: 0 0 4px; font-family: var(--font-display); font-size: 20px; }
+.vehicle-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-soft);
+}
+.vehicle-form input {
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--text);
+    font-weight: 400;
+}
+.vehicle-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245, 184, 65, 0.25); }
+.vehicle-form__actions { display: flex; gap: 10px; margin-top: 4px; }
+
+.form-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(211, 58, 64, 0.1);
+    color: var(--danger);
+    font-size: 14px;
+}
+
+/* --- Liste --- */
+.vehicle-list { display: flex; flex-direction: column; gap: 12px; }
+.vehicle-empty p { margin: 0 0 4px; }
+
+.vehicle-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 18px 20px;
+}
+.vehicle-card.is-editing { border-color: var(--accent); }
+
+/* Plaka, gerçek plakaya benzesin */
+.vehicle-card__plate {
+    display: inline-block;
+    padding: 6px 12px 6px 30px;
+    border: 2px solid #172033;
+    border-radius: 6px;
+    background: linear-gradient(to right, #1E4FB8 0 22px, #FFFFFF 22px);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    color: #172033;
+}
+.vehicle-card__info { margin: 8px 0 0; font-size: 14px; color: var(--text-muted); }
+.vehicle-card__actions { display: flex; gap: 8px; }
+
+.btn-danger { background: transparent; color: var(--danger); border-color: rgba(211, 58, 64, 0.4); }
+.btn-danger:hover { background: rgba(211, 58, 64, 0.08); }
+
+@media (max-width: 860px) {
+    .vehicles-layout { grid-template-columns: 1fr; }
+}
