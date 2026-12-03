@@ -10,4 +10,6 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     List<Reservation> findByUserIdOrderByStartTimeDesc(Long userId);
 
     long countByStatus(ReservationStatus status);
+
+    boolean existsByVehicleId(Long vehicleId);
 }
