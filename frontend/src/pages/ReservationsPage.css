@@ -1,0 +1,33 @@
+.reservations-error { margin-top: 16px; }
+.reservations-section { margin: 32px 0 12px; font-family: var(--font-display); font-size: 20px; }
+.reservations-list { display: flex; flex-direction: column; gap: 12px; }
+
+.reservations-empty { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.reservations-empty p { margin: 0; }
+
+.reservation-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 18px 20px;
+}
+.reservation-card__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.reservation-card__head h3 { margin: 0; font-size: 17px; }
+.reservation-card__main p { margin: 4px 0 0; font-size: 14px; }
+.reservation-card__time { color: var(--text); font-weight: 500; }
+
+.reservation-card__side { display: flex; align-items: center; gap: 14px; }
+.reservation-card__side strong { font-size: 18px; }
+
+.reservation-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.tone-active .reservation-badge { background: rgba(31, 157, 97, 0.14); color: #1F7A4D; }
+.tone-done .reservation-badge { background: rgba(20, 40, 70, 0.08); color: var(--text-muted); }
+.tone-cancelled .reservation-badge { background: rgba(211, 58, 64, 0.1); color: var(--danger); }
+.tone-cancelled { opacity: 0.75; }

@@ -80,3 +80,13 @@ button, input, select, textarea { font: inherit; }
 .btn-primary { background: var(--accent); color: var(--accent-ink); }
 .btn-outline { background: rgba(255, 255, 255, 0.5); color: var(--text); border-color: var(--border-strong); }
 .btn-outline:hover { background: #FFFFFF; }
+
+/* Formlarda ortak hata kutusu */
+.form-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(211, 58, 64, 0.1);
+    color: var(--danger);
+    font-size: 14px;
+}

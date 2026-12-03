@@ -7,6 +7,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import { isLoggedIn } from './utils/auth';
 import ProtectedRoute from './components/ProtectedRoute';
 import VehiclesPage from './pages/VehiclesPage';
+import ReservationsPage from './pages/ReservationsPage';
 
 //uygulama açılınca giriş yapılmışsa haritaya, yapılmamışsa giriş ekranına
 function HomeRedirect(){
@@ -27,7 +28,7 @@ export default function App() {
 
                 {/* Sadece giriş yapmış kullanıcılar */}
                 <Route element={<ProtectedRoute />}>
-                    <Route path="/rezervasyonlarim" element={<PlaceholderPage title="Rezervasyonlarım" />} />
+                    <Route path="/rezervasyonlarim" element={<ReservationsPage />} />
                     <Route path="/araclarim" element={<VehiclesPage />} />
                     <Route path="/favorilerim" element={<PlaceholderPage title="Favorilerim" />} />
                     <Route path="/abonelik" element={<PlaceholderPage title="Abonelik" />} />

@@ -40,3 +40,7 @@
 .tone-closed .status { color: var(--text-muted); }
 .tone-closed .dot, .tone-closed .lot-card__bar span { background: #9AA3B5; }
 .tone-closed .lot-card__empty { color: var(--text-muted); }
+
+.lot-card__reserve { margin-top: auto; width: 100%; }
+.lot-card__meta { margin-bottom: 14px; }
+.lot-card__reserve:disabled { opacity: 0.5; cursor: not-allowed; }

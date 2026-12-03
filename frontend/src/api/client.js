@@ -64,4 +64,14 @@ export const updateVehicle = (id, data) =>
 
 export const deleteVehicle = (id) =>
     api.delete(`/vehicles/${id}`);
+
+// --- Rezervasyonlar ---
+export const getReservations = () =>
+    api.get('/reservations').then((res) => res.data);
+
+export const createReservation = (data) =>
+    api.post('/reservations', data).then((res) => res.data);
+
+export const cancelReservation = (id) =>
+    api.patch(`/reservations/${id}/cancel`).then((res) => res.data);
 export default api;
