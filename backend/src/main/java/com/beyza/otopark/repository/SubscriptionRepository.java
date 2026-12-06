@@ -4,6 +4,7 @@ import com.beyza.otopark.entity.Subscription;
 import com.beyza.otopark.entity.SubscriptionStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
+import java.util.Optional;
 
 public interface SubscriptionRepository extends JpaRepository<Subscription, Long> {
 
@@ -12,4 +13,6 @@ public interface SubscriptionRepository extends JpaRepository<Subscription, Long
     boolean existsByVehicleIdAndStatus(Long vehicleId, SubscriptionStatus status);
     boolean existsByPlanId(Long planId);
     boolean existsByVehicleId(Long vehicleId);
+
+    Optional<Subscription> findByIdAndUserId(Long id, Long userId);
 }
