@@ -74,4 +74,17 @@ export const createReservation = (data) =>
 
 export const cancelReservation = (id) =>
     api.patch(`/reservations/${id}/cancel`).then((res) => res.data);
+
+// --- Favoriler ---
+export const getFavorites = () =>
+    api.get('/favorites').then((res) => res.data);
+
+export const getFavoriteIds = () =>
+    api.get('/favorites/ids').then((res) => res.data);
+
+export const addFavorite = (parkingLotId) =>
+    api.post(`/favorites/${parkingLotId}`);
+
+export const removeFavorite = (parkingLotId) =>
+    api.delete(`/favorites/${parkingLotId}`);
 export default api;

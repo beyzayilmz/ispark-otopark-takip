@@ -1,0 +1,20 @@
+.favorites-error { margin-top: 16px; }
+
+.favorites-grid {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+.favorites-empty {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+.favorites-empty p { margin: 0; }
+.favorites-empty .btn { margin-top: 8px; }

@@ -44,3 +44,33 @@
 .lot-card__reserve { margin-top: auto; width: 100%; }
 .lot-card__meta { margin-bottom: 14px; }
 .lot-card__reserve:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* --- Favori kalbi --- */
+.lot-card { position: relative; }
+.lot-card__head h3 { padding-right: 36px; }
+
+.lot-card__fav {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+.lot-card__fav:hover { background: #FFFFFF; transform: scale(1.08); }
+.lot-card__fav svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.lot-card__fav.is-active svg { fill: #E0464E; stroke: #E0464E; }

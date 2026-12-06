@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getParkingLots } from '../api/client';
+import { addFavorite, getFavoriteIds, getParkingLots, removeFavorite } from '../api/client';
+import { isLoggedIn } from '../utils/auth';
 import ParkingLotCard from './ParkingLotCard';
 import './SelectedDistrictCard.css';
 
@@ -20,6 +21,36 @@ export default function SelectedDistrictCard({ name, apiName, stat }) {
   const [type, setType] = useState('Tümü');
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const listRef = useRef(null);
+
+  const [favIds, setFavIds] = useState(() => new Set());
+
+  // Giriş yapılmışsa favori otopark id'lerini bir kez çek
+  useEffect(() => {
+    if (!isLoggedIn()) return;
+    let cancelled = false;
+    getFavoriteIds()
+        .then((ids) => { if (!cancelled) setFavIds(new Set(ids)); })
+        .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
+
+  // İyimser güncelleme: önce ekranda değiştir, istek başarısız olursa geri al
+  const toggleFavorite = async (lot) => {
+    const wasFavorite = favIds.has(lot.id);
+    const flip = (add) => setFavIds((prev) => {
+      const next = new Set(prev);
+      if (add) next.add(lot.id); else next.delete(lot.id);
+      return next;
+    });
+
+    flip(!wasFavorite);
+    try {
+      if (wasFavorite) await removeFavorite(lot.id);
+      else await addFavorite(lot.id);
+    } catch {
+      flip(wasFavorite);
+    }
+  };
 
   // Kart açıldığında (ve ilçe değiştiğinde) otoparkları çek
   useEffect(() => {
@@ -131,7 +162,9 @@ export default function SelectedDistrictCard({ name, apiName, stat }) {
               </p>
               <ul className="district-lots__grid">
                 {visibleLots.map((lot) => (
-                  <li key={lot.id}><ParkingLotCard lot={lot} /></li>
+                    <li key={lot.id}>
+                      <ParkingLotCard lot={lot} isFavorite={favIds.has(lot.id)} onToggleFavorite={toggleFavorite} />
+                    </li>
                 ))}
               </ul>
               {visibleLots.length === 0 && (
