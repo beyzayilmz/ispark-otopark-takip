@@ -87,4 +87,17 @@ export const addFavorite = (parkingLotId) =>
 
 export const removeFavorite = (parkingLotId) =>
     api.delete(`/favorites/${parkingLotId}`);
+
+// --- Abonelikler ---
+export const getPlans = () =>
+    api.get('/subscriptions/plans').then((res) => res.data);
+
+export const getSubscriptions = () =>
+    api.get('/subscriptions').then((res) => res.data);
+
+export const createSubscription = (data) =>
+    api.post('/subscriptions', data).then((res) => res.data);
+
+export const cancelSubscription = (id) =>
+    api.patch(`/subscriptions/${id}/cancel`).then((res) => res.data);
 export default api;
