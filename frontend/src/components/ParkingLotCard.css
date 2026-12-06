@@ -41,7 +41,9 @@
 .tone-closed .dot, .tone-closed .lot-card__bar span { background: #9AA3B5; }
 .tone-closed .lot-card__empty { color: var(--text-muted); }
 
-.lot-card__reserve { margin-top: auto; width: 100%; }
+.lot-card__actions { margin-top: auto; display: flex; gap: 8px; }
+.lot-card__reserve { flex: 1; }
+.lot-card__directions { flex-shrink: 0; padding-left: 14px; padding-right: 14px; }
 .lot-card__meta { margin-bottom: 14px; }
 .lot-card__reserve:disabled { opacity: 0.5; cursor: not-allowed; }
 
