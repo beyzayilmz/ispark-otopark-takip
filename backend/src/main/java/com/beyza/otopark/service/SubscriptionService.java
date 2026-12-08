@@ -73,12 +73,15 @@ public class SubscriptionService {
         ParkingLot lot = parkingLotRepository.findById(request.parkingLotId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Otopark bulunamadı"));
 
-        // Önce süresi dolanları kapat, sonra bu aracın hâlâ aktif aboneliği var mı bak
+        // Önce süresi dolanları kapat, sonra bu araç için BU otoparkta aktif abonelik var mı bak.
+        // Aynı araç farklı otoparklarda (ör. ev ve iş) ayrı aboneliklere sahip olabilir.
         boolean hasActive = loadAndExpire(user).stream()
                 .anyMatch(s -> s.getStatus() == SubscriptionStatus.ACTIVE
-                        && s.getVehicle().getId().equals(vehicle.getId()));
+                        && s.getVehicle().getId().equals(vehicle.getId())
+                        && s.getParkingLot().getId().equals(lot.getId()));
         if (hasActive) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Bu aracın zaten aktif bir aboneliği var");
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Bu aracın bu otoparkta zaten aktif bir aboneliği var");
         }
 
         LocalDate today = LocalDate.now();

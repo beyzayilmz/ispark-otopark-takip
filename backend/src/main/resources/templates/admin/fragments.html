@@ -105,6 +105,21 @@
         .badge { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
         .badge.on { background: rgba(31, 157, 97, 0.14); color: var(--ok); }
         .badge.off { background: rgba(20, 40, 70, 0.08); color: var(--text-muted); }
+        .badge.active { background: rgba(31, 157, 97, 0.14); color: var(--ok); }
+        .badge.done { background: rgba(20, 40, 70, 0.08); color: var(--text-muted); }
+        .badge.cancelled { background: rgba(211, 58, 64, 0.1); color: var(--danger); }
+        .badge.admin { background: rgba(245, 184, 65, 0.3); color: #6B4504; }
+        .muted { color: var(--text-muted); }
+        .page-sub { margin: -10px 0 20px; color: var(--text-muted); font-size: 14px; }
+
+        /* --- Filtre çipleri --- */
+        .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-strong);
+            background: rgba(255, 255, 255, 0.6); color: var(--text-soft); font-size: 13.5px; text-decoration: none; }
+        .chip:hover { background: #FFFFFF; }
+        .chip.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+        .plate { display: inline-block; padding: 2px 8px; border: 1.5px solid var(--text); border-radius: 5px;
+            font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: 0.04em; white-space: nowrap; }
 
         /* --- Form --- */
         .form-card { max-width: 520px; }
@@ -151,6 +166,8 @@
         <nav class="admin-nav" aria-label="Yönetim menüsü">
             <a th:href="@{/admin}">Dashboard</a>
             <a th:href="@{/admin/plans}">Abonelik Paketleri</a>
+            <a th:href="@{/admin/users}">Kullanıcılar</a>
+            <a th:href="@{/admin/reservations}">Rezervasyonlar</a>
         </nav>
     </div>
     <div class="admin-user">

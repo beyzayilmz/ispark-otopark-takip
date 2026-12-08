@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('Kullanıcılar')}"></head>
+<body>
+<header th:replace="~{admin/fragments :: header}"></header>
+
+<main>
+    <h2>Kullanıcılar</h2>
+    <p class="page-sub" th:text="${#lists.size(users)} + ' hesap · salt okunur görünüm'">0 hesap</p>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr><th>Ad soyad</th><th>E-posta</th><th>Telefon</th><th>Rol</th><th>Araç</th><th>Kayıt tarihi</th></tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(users)}">
+                <td colspan="6" class="empty">Henüz kayıtlı kullanıcı yok.</td>
+            </tr>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.fullName}">Ad Soyad</td>
+                <td th:text="${u.email}">ornek@mail.com</td>
+                <td th:text="${u.phone != null and !#strings.isEmpty(u.phone)} ? ${u.phone} : '–'">–</td>
+                <td>
+                    <span class="badge" th:classappend="${u.role == 'ADMIN'} ? 'admin' : 'off'"
+                          th:text="${u.role == 'ADMIN'} ? 'Yönetici' : 'Kullanıcı'">Kullanıcı</span>
+                </td>
+                <td th:text="${u.vehicleCount}">0</td>
+                <td class="muted"
+                    th:text="${u.createdAt != null} ? ${#temporals.format(u.createdAt, 'dd.MM.yyyy HH:mm')} : '–'">–</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

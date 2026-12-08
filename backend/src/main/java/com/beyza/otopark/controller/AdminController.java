@@ -1,6 +1,7 @@
 package com.beyza.otopark.controller;
 
 import com.beyza.otopark.entity.ReservationStatus;
+import com.beyza.otopark.entity.Role;
 import com.beyza.otopark.repository.ParkingLotRepository;
 import com.beyza.otopark.repository.ReservationRepository;
 import com.beyza.otopark.repository.UserRepository;
@@ -37,7 +38,7 @@ public class AdminController {
 
     @GetMapping
     public String dashboard(Model model) {
-        model.addAttribute("userCount", userRepository.count());
+        model.addAttribute("userCount", userRepository.countByRole(Role.USER));
         model.addAttribute("parkingLotCount", parkingLotRepository.count());
         model.addAttribute("activeReservationCount",
                 reservationRepository.countByStatus(ReservationStatus.ACTIVE));
