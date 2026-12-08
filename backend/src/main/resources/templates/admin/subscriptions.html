@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments :: head('Abonelikler')}"></head>
+<body>
+<header th:replace="~{admin/fragments :: header}"></header>
+
+<main>
+    <h2>Abonelikler</h2>
+    <p class="page-sub" th:text="${#lists.size(subscriptions)} + ' kayıt · salt okunur görünüm'">0 kayıt</p>
+
+    <nav class="chips" aria-label="Duruma göre filtrele">
+        <a class="chip" th:href="@{/admin/subscriptions}" th:classappend="${status == 'ALL'} ? 'is-active'">Tümü</a>
+        <a class="chip" th:href="@{/admin/subscriptions(status='ACTIVE')}" th:classappend="${status == 'ACTIVE'} ? 'is-active'">Aktif</a>
+        <a class="chip" th:href="@{/admin/subscriptions(status='EXPIRED')}" th:classappend="${status == 'EXPIRED'} ? 'is-active'">Süresi doldu</a>
+        <a class="chip" th:href="@{/admin/subscriptions(status='CANCELLED')}" th:classappend="${status == 'CANCELLED'} ? 'is-active'">İptal edildi</a>
+    </nav>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr><th>Kullanıcı</th><th>Paket</th><th>Plaka</th><th>Otopark</th><th>Başlangıç</th><th>Bitiş</th><th>Ücret</th><th>Durum</th></tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(subscriptions)}">
+                <td colspan="8" class="empty">Bu filtrede abonelik yok.</td>
+            </tr>
+            <tr th:each="s : ${subscriptions}"
+                th:with="expired=${s.status.name() == 'ACTIVE' and s.endDate.isBefore(#temporals.createToday())}">
+                <td>
+                    <div th:text="${s.user.fullName}">Ad Soyad</div>
+                    <div class="muted" style="font-size:12.5px" th:text="${s.user.email}">mail</div>
+                </td>
+                <td>
+                    <div th:text="${s.plan.name}">Aylık</div>
+                    <div class="muted" style="font-size:12.5px" th:text="${s.plan.durationDays} + ' gün'">30 gün</div>
+                </td>
+                <td><span class="plate" th:text="${s.vehicle.plate}">34 ABC 123</span></td>
+                <td>
+                    <div th:text="${s.parkingLot.name}">Otopark</div>
+                    <div class="muted" style="font-size:12.5px"
+                         th:text="${s.parkingLot.district != null} ? ${s.parkingLot.district.name} : ''">İlçe</div>
+                </td>
+                <td th:text="${#temporals.format(s.startDate, 'dd.MM.yyyy')}">–</td>
+                <td th:text="${#temporals.format(s.endDate, 'dd.MM.yyyy')}">–</td>
+                <td style="white-space:nowrap"
+                    th:text="${#numbers.formatDecimal(s.plan.price, 1, 'POINT', 2, 'COMMA')} + ' ₺'">0,00 ₺</td>
+                <td>
+                    <span th:if="${expired}" class="badge done">Süresi doldu</span>
+                    <th:block th:unless="${expired}" th:switch="${s.status.name()}">
+                        <span th:case="'ACTIVE'" class="badge active">Aktif</span>
+                        <span th:case="'EXPIRED'" class="badge done">Süresi doldu</span>
+                        <span th:case="'CANCELLED'" class="badge cancelled">İptal edildi</span>
+                    </th:block>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

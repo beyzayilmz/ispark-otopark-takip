@@ -3,7 +3,10 @@ package com.beyza.otopark.controller;
 import com.beyza.otopark.dto.AdminUserRow;
 import com.beyza.otopark.entity.Reservation;
 import com.beyza.otopark.entity.ReservationStatus;
+import com.beyza.otopark.entity.Subscription;
+import com.beyza.otopark.entity.SubscriptionStatus;
 import com.beyza.otopark.repository.ReservationRepository;
+import com.beyza.otopark.repository.SubscriptionRepository;
 import com.beyza.otopark.repository.UserRepository;
 import com.beyza.otopark.repository.VehicleRepository;
 import org.springframework.data.domain.Sort;
@@ -25,13 +28,16 @@ public class AdminDataController {
     private final UserRepository userRepository;
     private final VehicleRepository vehicleRepository;
     private final ReservationRepository reservationRepository;
+    private final SubscriptionRepository subscriptionRepository;
 
     public AdminDataController(UserRepository userRepository,
                                VehicleRepository vehicleRepository,
-                               ReservationRepository reservationRepository) {
+                               ReservationRepository reservationRepository,
+                               SubscriptionRepository subscriptionRepository) {
         this.userRepository = userRepository;
         this.vehicleRepository = vehicleRepository;
         this.reservationRepository = reservationRepository;
+        this.subscriptionRepository = subscriptionRepository;
     }
 
     @GetMapping("/users")
@@ -59,6 +65,25 @@ public class AdminDataController {
         model.addAttribute("reservations", reservations);
         model.addAttribute("status", filter == null ? "ALL" : filter.name());
         return "admin/reservations";
+    }
+
+    @GetMapping("/subscriptions")
+    public String subscriptions(@RequestParam(required = false) String status, Model model) {
+        SubscriptionStatus filter = null;
+        if (status != null && !status.isBlank()) {
+            try {
+                filter = SubscriptionStatus.valueOf(status.toUpperCase());
+            } catch (IllegalArgumentException ignored) {
+                // geçersiz değer: filtre yok
+            }
+        }
+        List<Subscription> subscriptions = (filter == null)
+                ? subscriptionRepository.findAllByOrderByStartDateDesc()
+                : subscriptionRepository.findByStatusOrderByStartDateDesc(filter);
+
+        model.addAttribute("subscriptions", subscriptions);
+        model.addAttribute("status", filter == null ? "ALL" : filter.name());
+        return "admin/subscriptions";
     }
 
     // Geçersiz bir değer gelirse filtre uygulanmaz (hata yerine "Tümü")
