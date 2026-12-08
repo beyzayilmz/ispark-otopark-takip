@@ -12,7 +12,7 @@
     <div class="card" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
         <div>
             <strong>İSPARK verisi</strong>
-            <div style="color:#666; font-size:14px; margin-top:4px">
+            <div style="color:var(--text-muted); font-size:14px; margin-top:4px">
                 Son senkronizasyon:
                 <span th:if="${lastSync}" th:text="${#temporals.format(lastSync, 'dd.MM.yyyy HH:mm:ss')}"></span>
                 <span th:unless="${lastSync}">henüz yapılmadı</span>

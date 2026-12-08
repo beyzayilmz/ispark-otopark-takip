@@ -4,58 +4,158 @@
 
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
-    <title th:text="${title} + ' · Otopark Admin'">Otopark Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · İstopark Admin'">İstopark Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; color: #222; }
-        header { background: #185FA5; color: #fff; padding: 14px 24px; display: flex;
-            justify-content: space-between; align-items: center; }
-        header nav a { color: #dbe8f6; text-decoration: none; margin-left: 20px; }
-        header nav a:hover { color: #fff; }
-        main { padding: 24px; max-width: 1100px; margin: 0 auto; }
-        .page-head { display: flex; justify-content: space-between; align-items: center; }
-        .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
-        th { color: #666; font-weight: 500; }
-        .empty { text-align: center; color: #888; padding: 24px; }
-        .btn { display: inline-block; padding: 7px 14px; border-radius: 6px; border: 1px solid transparent;
-            font-size: 14px; cursor: pointer; text-decoration: none; }
-        .btn-primary { background: #185FA5; color: #fff; }
-        .btn-light { background: #fff; color: #185FA5; border-color: #185FA5; }
-        .btn-danger { background: #fff; color: #A32D2D; border-color: #A32D2D; }
-        .btn-logout { background: transparent; color: #fff; border-color: #fff; }
+        /* React arayüzüyle aynı renkler ve yazı tipleri */
+        :root {
+            --bg: #E3F1FA;
+            --surface: rgba(255, 255, 255, 0.72);
+            --border: rgba(20, 40, 70, 0.10);
+            --border-strong: rgba(20, 40, 70, 0.20);
+            --text: #172033;
+            --text-soft: #34405A;
+            --text-muted: #56627C;
+            --accent: #F5B841;
+            --accent-ink: #1B1405;
+            --accent-text: #8A5A06;
+            --ok: #1F7A4D;
+            --danger: #D33A40;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-display: 'Space Grotesk', 'Inter', sans-serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; color: var(--text); font-family: var(--font-body);
+            background:
+                radial-gradient(circle at 12% 18%, rgba(245, 184, 65, 0.22), transparent 38%),
+                radial-gradient(circle at 88% 8%, rgba(30, 111, 217, 0.16), transparent 40%),
+                radial-gradient(circle at 70% 90%, rgba(31, 157, 97, 0.12), transparent 40%),
+                var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+        button, input, textarea, select { font: inherit; }
+        :focus-visible { outline: 2px solid #1E6FD9; outline-offset: 2px; }
+
+        /* --- Üst menü --- */
+        .admin-header {
+            position: sticky; top: 0; z-index: 10;
+            display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+            padding: 12px 40px; background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+        .admin-header__left { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
+        .logo { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
+        .logo svg { width: 30px; height: 30px; }
+        .logo-text { font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; }
+        .logo-text span { color: var(--accent-text); }
+        .tag { padding: 2px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+            font-size: 11.5px; font-weight: 600; }
+        .admin-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+        .admin-nav a { padding: 9px 14px; border-radius: 8px; color: var(--text-soft); text-decoration: none; font-size: 14px; }
+        .admin-nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.7); }
+        .admin-nav a.is-active { color: #6B4504; background: rgba(245, 184, 65, 0.28); font-weight: 600; }
+        .admin-user { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-soft); }
+
+        /* --- Sayfa --- */
+        main { max-width: 1100px; margin: 0 auto; padding: 32px 40px 48px; }
+        main h2 { margin: 0 0 20px; font-family: var(--font-display); font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+        .page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 4px; }
+        .page-head h2 { margin-bottom: 16px; }
+
+        .card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px;
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* --- Butonlar --- */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 9px 16px; border-radius: 10px; border: 1px solid transparent;
+            font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .btn-primary { background: var(--accent); color: var(--accent-ink); }
+        .btn-primary:hover { background: #EBA92A; }
+        .btn-light { background: rgba(255, 255, 255, 0.6); color: var(--text); border-color: var(--border-strong); }
+        .btn-light:hover { background: #FFFFFF; }
+        .btn-danger { background: transparent; color: var(--danger); border-color: rgba(211, 58, 64, 0.4); }
+        .btn-danger:hover { background: rgba(211, 58, 64, 0.08); }
+        .btn-logout { background: rgba(255, 255, 255, 0.6); color: var(--text); border-color: var(--border-strong); }
+        .btn-logout:hover { background: #FFFFFF; }
         .inline { display: inline; }
+
+        /* --- Tablo --- */
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
+        th { color: var(--text-muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+        tbody tr:last-child td { border-bottom: 0; }
+        tbody tr:hover td { background: rgba(255, 255, 255, 0.5); }
         .actions { white-space: nowrap; text-align: right; }
-        .alert { padding: 10px 14px; border-radius: 8px; margin: 12px 0; font-size: 14px; }
-        .alert.success { background: #EAF3DE; color: #27500A; }
-        .alert.error { background: #FCEBEB; color: #A32D2D; }
-        .badge { padding: 3px 10px; border-radius: 10px; font-size: 12px; }
-        .badge.on { background: #EAF3DE; color: #27500A; }
-        .badge.off { background: #F1EFE8; color: #5F5E5A; }
+        .actions .btn + .inline { margin-left: 6px; }
+        .empty { text-align: center; color: var(--text-muted); padding: 28px; }
+
+        /* --- Bildirimler ve rozetler --- */
+        .alert { padding: 11px 14px; border-radius: 10px; margin: 0 0 16px; font-size: 14px; }
+        .alert.success { background: rgba(31, 157, 97, 0.12); color: var(--ok); }
+        .alert.error { background: rgba(211, 58, 64, 0.1); color: var(--danger); }
+        .badge { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+        .badge.on { background: rgba(31, 157, 97, 0.14); color: var(--ok); }
+        .badge.off { background: rgba(20, 40, 70, 0.08); color: var(--text-muted); }
+
+        /* --- Form --- */
         .form-card { max-width: 520px; }
-        label { display: block; font-size: 14px; margin: 14px 0 4px; color: #444; }
-        input[type=text], input[type=number], textarea { width: 100%; padding: 9px; border: 1px solid #ccc;
-            border-radius: 8px; box-sizing: border-box; font: inherit; }
-        .field-error { color: #A32D2D; font-size: 13px; margin-top: 4px; }
-        .has-error { border-color: #A32D2D !important; }
-        .check { display: flex; gap: 8px; align-items: center; }
-        .stats { display: flex; gap: 16px; }
-        .stat { flex: 1; }
-        .stat .num { font-size: 32px; font-weight: 600; color: #185FA5; }
-        .stat .lbl { color: #666; font-size: 14px; }
+        label { display: block; font-size: 14px; font-weight: 600; margin: 16px 0 6px; color: var(--text-soft); }
+        form > label:first-child { margin-top: 0; }
+        input[type=text], input[type=number], textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 10px;
+            background: #FFFFFF; color: var(--text);
+        }
+        input[type=text]:focus, input[type=number]:focus, textarea:focus {
+            outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245, 184, 65, 0.25);
+        }
+        .field-error { color: var(--danger); font-size: 13px; margin-top: 4px; }
+        .has-error { border-color: var(--danger) !important; }
+        .check { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+        .check input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+        /* --- Dashboard istatistikleri --- */
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+        .stat .num { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--text); line-height: 1.1; }
+        .stat .lbl { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+        .stat { border-top: 3px solid var(--accent); }
+
+        @media (max-width: 640px) {
+            .admin-header { padding: 10px 16px; }
+            main { padding: 24px 16px; }
+        }
     </style>
 </head>
 
 <body>
-<header th:fragment="header">
-    <nav>
-        <strong>Otopark Yönetim Paneli</strong>
-        <a th:href="@{/admin}">Dashboard</a>
-        <a th:href="@{/admin/plans}">Abonelik Paketleri</a>
-    </nav>
-    <div>
+<header th:fragment="header" class="admin-header">
+    <div class="admin-header__left">
+        <a class="logo" th:href="@{/admin}" aria-label="İstopark yönetim paneli">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 3.5V20M17 3.5V20"/><path d="M1.5 15.5h21"/><path d="M1.5 14C4.5 11.5 6 8 7 4.5"/>
+                <path d="M7 4.5Q12 18.5 17 4.5"/><path d="M17 4.5c1 3.5 2.5 7 5.5 9.5"/>
+                <path d="M9.5 9.3v6.2M12 11.5v4M14.5 9.3v6.2" stroke-width="1.1"/>
+            </svg>
+            <span class="logo-text">İsto<span>park</span></span>
+            <span class="tag">Admin</span>
+        </a>
+        <nav class="admin-nav" aria-label="Yönetim menüsü">
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/plans}">Abonelik Paketleri</a>
+        </nav>
+    </div>
+    <div class="admin-user">
         <span sec:authentication="name"></span>
-        <form th:action="@{/admin/logout}" method="post" class="inline" style="margin-left:12px">
+        <form th:action="@{/admin/logout}" method="post" class="inline">
             <button type="submit" class="btn btn-logout">Çıkış</button>
         </form>
     </div>
